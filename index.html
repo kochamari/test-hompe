@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原口消化器内科 | ホーム</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --accent: #0b7aa5;
+      --accent-soft: #b7e1f2;
+      --ink: #1f2a37;
+      --muted: #5b6675;
+      --line: #e6ecf3;
+      --shadow: 0 15px 45px rgba(35, 76, 122, 0.15);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Avenir Next", "Yu Gothic", "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 248, 251, 0.9);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #2fb4d6);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #e8f3f9;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #2fb4d6);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .btn.ghost {
+      border-color: var(--line);
+      color: var(--ink);
+      background: #f0f5f9;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(14, 121, 165, 0.18);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 20px 80px;
+      background: radial-gradient(circle at 20% 20%, #e8f7ff 0, transparent 35%), radial-gradient(circle at 90% 30%, #dff0ff 0, transparent 30%), linear-gradient(135deg, #f4fbff 0%, #eef4f9 55%, #f7f8fc 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: linear-gradient(135deg, rgba(11, 122, 165, 0.25), rgba(47, 180, 214, 0.18));
+      border-radius: 50%;
+      filter: blur(40px);
+      right: -60px;
+      top: 10%;
+      transform: rotate(18deg);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, rgba(37, 201, 164, 0.16), rgba(13, 122, 165, 0.16));
+      border-radius: 50%;
+      filter: blur(32px);
+      left: 6%;
+      bottom: 4%;
+      transform: rotate(-12deg);
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: "Didot", "Bodoni 72", "Times New Roman", serif;
+      font-size: clamp(30px, 3vw, 42px);
+      margin: 0 0 16px;
+      letter-spacing: 0.01em;
+      color: #0b3b57;
+    }
+
+    .hero p.lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid #d9e5f2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #eaf7f1;
+      color: #12724a;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .kpi-item {
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .kpi-item strong {
+      display: block;
+      font-size: 22px;
+      color: var(--ink);
+    }
+
+    .card-grid {
+      max-width: 1100px;
+      margin: 28px auto 0;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(24, 54, 87, 0.08);
+      display: grid;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(11, 122, 165, 0.14), transparent 70%);
+      transform: rotate(25deg);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #0e3d5b;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .card .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #eef6ff;
+      color: #19507a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-family: "Didot", "Bodoni 72", "Times New Roman", serif;
+      font-size: 26px;
+      color: #0b3b57;
+    }
+
+    .section p.lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .notice {
+      background: linear-gradient(135deg, #103656, #0b7aa5);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .notice small {
+      opacity: 0.8;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .message {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 26px rgba(24, 54, 87, 0.08);
+    }
+
+    .message strong {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #0b3b57;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      align-items: start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .list .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--accent), #2fb4d6);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(24, 54, 87, 0.08);
+    }
+
+    .table th,
+    .table td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .table th {
+      background: #f3f7fb;
+      color: #0b3b57;
+      font-weight: 700;
+    }
+
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .map {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 26px rgba(24, 54, 87, 0.08);
+      display: grid;
+      gap: 12px;
+    }
+
+    .footer {
+      margin: 50px 0 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cta {
+      margin: 20px 0 0;
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .kpi {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+      header {
+        position: sticky;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .hero {
+        padding-top: 58px;
+      }
+      .hero-card {
+        width: 100%;
+      }
+      .table th,
+      .table td {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <div style="font-size: 14px; color: var(--muted);">Haraguchi Gastro Clinic</div>
+          <div style="font-size: 16px;">原口消化器内科</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="pill">内科・消化器内科</span>
+        <a class="btn ghost" href="tel:0999-22-2222">☎ 0999-22-2222</a>
+        <a class="btn primary" href="#access">アクセス</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="stack">
+        <div class="badge">苦痛の少ない内視鏡・消化器診療</div>
+        <h1>「安心して任せられる」を毎日の診療へ</h1>
+        <p class="lead">原口消化器内科は、消化器内科・一般内科を中心に地域のかかりつけ医として、やさしく丁寧な診療を心がけています。気になる胃腸症状や生活習慣病まで、お気軽にご相談ください。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="tel:0999-22-2222">今すぐ電話する</a>
+          <a class="btn ghost" href="#info">診療案内を見る</a>
+        </div>
+        <div class="kpi">
+          <div class="kpi-item">
+            <strong>朝8:30診療</strong>
+            <span>お仕事前も受診しやすく</span>
+          </div>
+          <div class="kpi-item">
+            <strong>日帰り内視鏡</strong>
+            <span>鎮静を用いた優しい検査</span>
+          </div>
+          <div class="kpi-item">
+            <strong>駐車場12台</strong>
+            <span>入口すぐの平面駐車</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="hero-card">
+          <div>
+            <div style="font-weight:700; color:#0b3b57;">初めての方へ</div>
+            <div style="color: var(--muted); font-size:14px;">保険証・おくすり手帳をご持参ください。発熱の方はお電話でご相談ください。</div>
+          </div>
+        </div>
+        <div class="card-grid" style="margin: 18px 0 0; padding: 0; gap: 14px;">
+          <div class="card">
+            <span class="tag">診療科目</span>
+            <h3>消化器内科 / 内視鏡</h3>
+            <p>胃痛・胸やけ・便通異常・ピロリ菌・胃がん検診・大腸ポリープ切除など。</p>
+          </div>
+          <div class="card">
+            <span class="tag">かかりつけ</span>
+            <h3>一般内科</h3>
+            <p>発熱・風邪・高血圧・脂質異常症・糖尿病の相談や健康診断結果のフォロー。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="info">
+    <div class="grid-two">
+      <div>
+        <h2>診療のご案内</h2>
+        <p class="lead">苦痛の少ない胃カメラ、大腸カメラを心がけています。お気軽にご相談ください。</p>
+      </div>
+      <div class="notice">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <span style="font-weight:700;">お知らせ</span>
+          <small>更新: 2024/11/20</small>
+        </div>
+        <div>インフルエンザ予防接種を実施中です。事前にお電話で在庫をご確認ください。</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="tag">内視鏡</div>
+        <h3>鎮静を用いた胃・大腸内視鏡</h3>
+        <p>細径スコープと鎮静でリラックスして受けていただけます。ポリープはその場で切除可能です。</p>
+      </div>
+      <div class="card">
+        <div class="tag">消化器</div>
+        <h3>胃痛・胸やけ・便通異常</h3>
+        <p>逆流性食道炎、過敏性腸症候群など専門的に診療。食事・生活指導もセットで行います。</p>
+      </div>
+      <div class="card">
+        <div class="tag">健診</div>
+        <h3>健康診断・がん検診</h3>
+        <p>企業健診、特定健診、胃がんリスク検査に対応。結果説明は分かりやすい資料付きです。</p>
+      </div>
+      <div class="card">
+        <div class="tag">生活習慣病</div>
+        <h3>血圧・脂質・糖尿病管理</h3>
+        <p>日々の記録を共有し、続けやすい治療を提案します。オンライン再診もご相談ください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-two">
+      <div class="message">
+        <strong>院長メッセージ</strong>
+        <p style="margin:0; color: var(--muted);">お腹の不調は、日々の暮らしの質に直結します。原口消化器内科では、検査の精度はもちろん「怖くない・痛くない・相談しやすい」診療を目指しています。どんな小さなことでもお気軽にお話しください。</p>
+      </div>
+      <div class="message">
+        <strong>当院のこだわり</strong>
+        <ul class="list">
+          <li><span class="dot"></span>内視鏡室を院内動線から分離し、プライバシーに配慮</li>
+          <li><span class="dot"></span>検査前後の待ち時間を減らす予約システム</li>
+          <li><span class="dot"></span>管理栄養士と連携した食事サポート</li>
+          <li><span class="dot"></span>院内迅速検査で結果をその場で説明</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-two">
+      <div>
+        <h2>診療時間</h2>
+        <p class="lead">午前8:30から診療しています。土曜日も通常通り。</p>
+        <table class="table">
+          <tr>
+            <th>時間</th>
+            <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日・祝</th>
+          </tr>
+          <tr>
+            <td>8:30 - 12:00</td>
+            <td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>休</td>
+          </tr>
+          <tr>
+            <td>14:00 - 18:00</td>
+            <td>●</td><td>●</td><td>●</td><td>休</td><td>●</td><td>▲13:00-16:00</td><td>休</td>
+          </tr>
+        </table>
+        <div class="cta">
+          <a class="btn primary" href="tel:0999-22-2222">電話予約</a>
+          <a class="btn ghost" href="#access">アクセスを見る</a>
+        </div>
+      </div>
+      <div class="message">
+        <strong>初診の方へ</strong>
+        <ul class="list">
+          <li><span class="dot"></span>保険証・各種医療証、おくすり手帳をご持参ください。</li>
+          <li><span class="dot"></span>発熱・咳など感染症症状のある方は、受診前にお電話ください。</li>
+          <li><span class="dot"></span>内視鏡検査をご希望の方は、事前に一度診察が必要です。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="access">
+    <div class="grid-two">
+      <div>
+        <h2>アクセス</h2>
+        <p class="lead">鹿児島中央駅から車で8分。国道沿い、青い看板が目印です。</p>
+        <div class="map">
+          <div style="font-weight:700; color:#0b3b57;">原口消化器内科</div>
+          <div>〒890-0000 鹿児島市〇〇町1-2-3</div>
+          <div>駐車場12台（平面） / バス停「〇〇」より徒歩2分</div>
+          <div class="cta">
+            <a class="btn ghost" href="https://maps.google.com" target="_blank" rel="noopener">Googleマップで開く</a>
+            <a class="btn primary" href="tel:0999-22-2222">☎ 0999-22-2222</a>
+          </div>
+        </div>
+      </div>
+      <div class="message">
+        <strong>来院される皆さまへ</strong>
+        <ul class="list">
+          <li><span class="dot"></span>受付終了は各診療時間の15分前です。</li>
+          <li><span class="dot"></span>車いす・ベビーカーでそのままお入りいただけます。</li>
+          <li><span class="dot"></span>院内はWi-Fi完備、キャッシュレス決済に対応しています。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">© 2024 原口消化器内科</div>
+</body>
+</html>
